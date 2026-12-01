@@ -59,6 +59,17 @@ main {
   text-align: center;
 }
 
+.calendar-title {
+  margin: 8px 0 4px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.calendar-tagline {
+  margin: 0 0 16px;
+  opacity: 0.85;
+}
+
 #countdown {
   margin-bottom: 16px;
 }
@@ -139,14 +150,40 @@ main {
   font-size: var(--door-panel-size);
   line-height: 1.1;
   text-align: center;
-  /* A word longer than the panel is broken, not cut off at its first letters. */
+  /*
+   * A word longer than the panel is broken, not cut off at its first letters.
+   * Hyphenation points come first, so "snowman" breaks as "snow-man"; only a word
+   * with none is broken between any two letters.
+   */
   overflow-wrap: anywhere;
+  hyphens: auto;
   /*
    * A title taller than the panel starts at the top edge and is cut at the bottom.
    * Plain centring would cut both ends and lose the first line. A browser that does
    * not know the safe keyword keeps the centring of the rule above.
    */
   align-items: safe center;
+}
+
+/*
+ * The title keeps only the lines the panel holds and ends a longer one with an
+ * ellipsis, so it is never cut through the middle of a line. A door is about 54px
+ * high on a 390px phone (three lines of the panel size) and about 75px from 560px
+ * wide (five lines).
+ */
+.door-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+
+@media (max-width: 559.98px) {
+  .door-title {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
 }
 
 /* A locked door is dim, with no panel behind the leaf. */
@@ -230,6 +267,15 @@ main {
   border-radius: 8px;
   background: var(--snow-white);
   color: var(--night-blue);
+}
+
+.card-day {
+  margin: 0 0 4px;
+  color: var(--deep-red);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .card-title {
@@ -327,8 +373,15 @@ main {
   font-size: 0.875rem;
 }
 
-.card-code a {
+.card-code a,
+.card-back a {
   color: var(--deep-red);
+}
+
+.card-back {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgb(20 33 61 / 15%);
 }
 
 /* Phone: the calendar takes the full width, and the card the full screen. */

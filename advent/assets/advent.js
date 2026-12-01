@@ -12,6 +12,9 @@
   // How long the message of a locked door stays on the screen, in ms: long enough
   // to read one short line, short enough that it does not cover the calendar.
   const MESSAGE_MS = 4000;
+  // The pause between showing the empty message and writing its text, in ms:
+  // a heuristic long enough for a screen reader to register the shown region.
+  const ANNOUNCE_MS = 100;
   // How often the countdown and the end check run, in ms.
   const TICK_MS = 1000;
   const SNOWFLAKES = 60;
@@ -198,8 +201,14 @@
     }, SHAKE_MS);
     const message = document.getElementById('door-message');
     if (message) {
-      message.textContent = 'Opens on December ' + door.dataset.day;
+      // A status region is announced when its text changes while it is shown, so
+      // show it empty first and write the text a moment later. The same door
+      // pressed twice is then announced twice.
+      message.textContent = '';
       message.hidden = false;
+      window.setTimeout(function () {
+        message.textContent = 'Opens on December ' + door.dataset.day;
+      }, ANNOUNCE_MS);
       window.clearTimeout(messageTimer);
       messageTimer = window.setTimeout(function () {
         message.hidden = true;
@@ -358,6 +367,20 @@
     frame.setAttribute('src', scene.dataset.src);
     scene.textContent = '';
     scene.appendChild(frame);
+    // The button is gone, so keyboard focus moves to the scene that replaced it.
+    frame.focus();
+  }
+
+  // A reader who asks for less motion gets the day's video paused, with its
+  // controls to start it.
+  function calmVideos() {
+    if (!reducedMotion()) {
+      return;
+    }
+    for (const video of all('.card-media video')) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
   }
 
   function bindScenes() {
@@ -384,6 +407,7 @@
   run('snow', startSnow);
   run('formulas', typeset);
   run('scenes', bindScenes);
+  run('videos', calmVideos);
   window.addEventListener('pageshow', function (event) {
     if (event.persisted) {
       run('restored page', restore);

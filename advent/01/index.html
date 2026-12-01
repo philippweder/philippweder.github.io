@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · Finite differences and the glow around a star — Poisson advent calendar</title>
+<meta name="description" content="A star-shaped heat source warms a square pane, and the five-point finite-difference stencil, solved by conjugate gradients in JAX and Lineax, draws the glow around it.">
+<meta property="og:title" content="Day 1 · Finite differences and the glow around a star">
+<meta property="og:description" content="A star-shaped heat source warms a square pane, and the five-point finite-difference stencil, solved by conjugate gradients in JAX and Lineax, draws the glow around it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/01/">
+<link rel="canonical" href="https://www.philippweder.com/advent/01/">
+<meta property="og:image" content="https://www.philippweder.com/advent/01/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="194fbb4d92ff90e2f00964a7483dca4551e1aeae340a654a8871f142c827d9d7">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="1">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 1 · December 1</p>
+<h1 class="card-title">Finite differences and the glow around a star</h1>
+<p class="card-method">Finite differences</p>
+<div class="card-media">
+<img src="/advent/01/figure.png" width="1600" height="900" alt="Finite differences and the glow around a star">
+</div>
+<div class="card-body">
+<p>A star of heat hangs in the middle of a square pane, and the frame of the pane is kept at zero. This is the Poisson problem <span class="math inline">-\Delta u = f</span> on the unit square with <span class="math inline">u = 0</span> on the boundary. The source <span class="math inline">f</span> is one inside the star and zero outside, blended over three grid spacings, and <span class="math inline">u</span> is the temperature of the pane.</p>
+<p>Finite differences replace each derivative by a difference of neighbouring values on a grid with <span class="math inline">n</span> points per direction and spacing <span class="math inline">h = 1/(n+1)</span>. A Taylor expansion shows that the difference quotient for a second derivative has an error of order <span class="math inline">h^2</span>. One equation per grid point gives a linear system whose matrix is symmetric and positive definite. We never store that matrix. The code only applies it to an array, and the conjugate gradient method of Lineax solves the system in JAX. Before the picture is drawn, the same solver treats a case with a known discrete solution, and the script stops if the error is too large.</p>
+<p>At every grid point <span class="math inline">(ih, jh)</span> the equation is the five-point stencil, where a neighbour on the frame counts as zero and the left side equals <span class="math inline">-\Delta u</span> up to an error of order <span class="math inline">h^2</span> when <span class="math inline">u</span> is smooth:</p>
+<div class="math block">
+\frac{4u_{i,j} - u_{i-1,j} - u_{i+1,j} - u_{i,j-1} - u_{i,j+1}}{h^2} = f_{i,j}.
+</div>
+<p>The filled colours show <span class="math inline">u</span>: dark blue at the frame, where it is zero, then red, gold and near white at the peak. The lines join points of equal temperature, and the green outline marks the star. The tips of the star are gone from the solution, which is far smoother than its source: the contours are rounded pentagons near the star and turn into a square toward the frame.</p>
+
+</div>
+<p class="card-packages">Packages: jax, Lineax</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-01/days/01">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>

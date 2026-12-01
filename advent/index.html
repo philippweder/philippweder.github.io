@@ -14,6 +14,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
 <link rel="stylesheet" href="/advent/assets/advent.css">
 <script src="/advent/assets/advent.js" defer></script>
 </head>
@@ -23,10 +26,8 @@
 <a href="/advent/">Poisson advent calendar</a>
 </header>
 <main>
-<section id="countdown" data-launch="2026-11-30T23:00:00Z">
-<p class="countdown-clock">The first door opens in <span data-unit="days">–</span> days <span data-unit="hours">–</span> hours <span data-unit="minutes">–</span> minutes <span data-unit="seconds">–</span> seconds</p>
-<p class="countdown-late" hidden>The first door opens shortly</p>
-</section>
+<h1 class="calendar-title">Poisson advent calendar</h1>
+<p class="calendar-tagline">One numerical picture and the method behind it, each day of December.</p>
 <div id="calendar">
 <div class="facade"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" aria-hidden="true">
 <rect id="facade-sky" x="0" y="0" width="600" height="1000" fill="#14213D"/>
@@ -179,7 +180,7 @@
 <circle cx="570" cy="800" r="5" fill="#E0A526"/>
 </g>
 </svg></div>
-<span class="door is-locked" data-day="1" role="button" tabindex="0" aria-label="Door 1, not open yet" style="left:15.000%;top:46.600%;width:14.000%;height:8.400%"><span class="door-leaf">1</span></span>
+<a class="door" data-day="1" href="/advent/01/" style="left:15.000%;top:46.600%;width:14.000%;height:8.400%"><span class="door-leaf">1</span><span class="door-panel"><span class="door-title">Finite differences and the glow around a star</span></span></a>
 <span class="door is-locked" data-day="2" role="button" tabindex="0" aria-label="Door 2, not open yet" style="left:52.333%;top:66.600%;width:14.000%;height:8.400%"><span class="door-leaf">2</span></span>
 <span class="door is-locked" data-day="3" role="button" tabindex="0" aria-label="Door 3, not open yet" style="left:33.667%;top:26.600%;width:14.000%;height:8.400%"><span class="door-leaf">3</span></span>
 <span class="door is-locked" data-day="4" role="button" tabindex="0" aria-label="Door 4, not open yet" style="left:71.000%;top:46.600%;width:14.000%;height:8.400%"><span class="door-leaf">4</span></span>
@@ -207,6 +208,6 @@
 <p id="door-message" role="status" hidden></p>
 <canvas id="snow" aria-hidden="true"></canvas>
 </main>
-<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at github.com/philippweder/santa-poisson</footer>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
 </body>
 </html>
