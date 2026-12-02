@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · Gift wrap from a Fourier solve — Poisson advent calendar</title>
+<meta name="description" content="A snowflake heat source repeats on a periodic cell, and the FFT solves the Poisson problem by dividing each wave by its eigenvalue.">
+<meta property="og:title" content="Day 2 · Gift wrap from a Fourier solve">
+<meta property="og:description" content="A snowflake heat source repeats on a periodic cell, and the FFT solves the Poisson problem by dividing each wave by its eigenvalue.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/02/">
+<link rel="canonical" href="https://www.philippweder.com/advent/02/">
+<meta property="og:image" content="https://www.philippweder.com/advent/02/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="438ee1130c4b7df289549abecdf8eab0df567fa5aa75974719eaebe7ba309cb7">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="2">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 2 · December 2</p>
+<h1 class="card-title">Gift wrap from a Fourier solve</h1>
+<p class="card-method">Fourier spectral method</p>
+<div class="card-media">
+<img src="/advent/02/figure.png" width="1600" height="900" alt="Gift wrap from a Fourier solve">
+</div>
+<div class="card-body">
+<p>Wrapping paper repeats one pattern without edges. Put a snowflake in a square cell as a heat source and repeat the cell in every direction, so what leaves on the right comes back on the left. We look for the temperature <span class="math inline">u</span> with <span class="math inline">-\Delta u = f - \bar f</span> on this periodic cell. The source <span class="math inline">f</span> is 1 on the snowflake and 0 outside, with a soft edge, and <span class="math inline">\bar f</span> is its mean. A cell without edges cannot lose heat, so the source must sum to zero, as <span class="math inline">f - \bar f</span> does.</p>
+<p>On a periodic cell the building blocks are the waves <span class="math inline">e^{2\pi i (k_1 x + k_2 y)}</span> with whole numbers <span class="math inline">k_1</span> and <span class="math inline">k_2</span>. Differentiating a wave returns the same wave times a number, so <span class="math inline">-\Delta</span> acts on each wave by a product. The fast Fourier transform splits the grid values of <span class="math inline">f</span> into waves. We divide each wave by its number, give the constant wave the value 0, and transform back. Before the figure is drawn, the script solves waves with known exact answers and stops if the error exceeds what rounding explains.</p>
+<p>Fast waves are divided by large numbers, so they shrink, and <span class="math inline">u</span> is smoother than its source. With <span class="math inline">\hat f_k</span> and <span class="math inline">\hat u_k</span> the coefficients of the wave <span class="math inline">k = (k_1, k_2)</span>, the method is the formula</p>
+<div class="math block">
+\hat u_k = \frac{\hat f_k}{4\pi^2 \left(k_1^2 + k_2^2\right)}, \qquad \hat u_0 = 0.
+</div>
+<p>The picture has two panels, each tiled three times in each direction like wrapping paper, one snowflake per tile. On the left is the source <span class="math inline">f</span>: light where it is 1, on the snowflake, and dark where it is 0. On the right is the solution <span class="math inline">u</span>. White is hottest, then gold and red, and dark blue is coldest. Each line joins points of equal temperature. Close to a snowflake the lines form a rounded hexagon, like its six arms. Farther out they follow the tile lattice.</p>
+
+</div>
+<p class="card-packages">Packages: jax</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-02/days/02">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
