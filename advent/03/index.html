@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · A stained-glass window of finite volumes — Poisson advent calendar</title>
+<meta name="description" content="Vertex-centred finite volumes on a Delaunay mesh turn an arched window into Voronoi panes, each with its own conductivity, and heat flows between them.">
+<meta property="og:title" content="Day 3 · A stained-glass window of finite volumes">
+<meta property="og:description" content="Vertex-centred finite volumes on a Delaunay mesh turn an arched window into Voronoi panes, each with its own conductivity, and heat flows between them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/03/">
+<link rel="canonical" href="https://www.philippweder.com/advent/03/">
+<meta property="og:image" content="https://www.philippweder.com/advent/03/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="00cf7898ba8cb63431481e767d8788a9a2498aa7938bd0446d68fcd2d18990ad">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="3">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 3 · December 3</p>
+<h1 class="card-title">A stained-glass window of finite volumes</h1>
+<p class="card-method">Vertex-centred finite volumes</p>
+<div class="card-media">
+<img src="/advent/03/figure.png" width="1600" height="900" alt="A stained-glass window of finite volumes">
+</div>
+<div class="card-body">
+<p>On Christmas Eve a candle behind the church window warms its glass, which stays cold at the frame. Each pane has its own conductivity <span class="math inline">\kappa</span>, and we ask for the temperature <span class="math inline">u</span> of the glass: <span class="math inline">-\nabla\cdot(\kappa\nabla u) = 1</span> inside the window and <span class="math inline">u = 0</span> at the frame.</p>
+<p>A Delaunay mesh covers the window, and each mesh vertex owns one pane: the cell of all points that are nearer to it than to any other vertex. A pane is a control volume. The method balances the heat that leaves a pane against the heat that its glass makes, so heat is conserved pane by pane, whatever the conductivity does.</p>
+<p>The border between two panes is perpendicular to the mesh edge that joins their vertices <span class="math inline">i</span> and <span class="math inline">j</span>. Heat crosses it in proportion to <span class="math inline">u_i - u_j</span>, with the harmonic mean of the two conductivities, and the balance of pane <span class="math inline">i</span> reads</p>
+<div class="math block">
+\sum_{j} \frac{2\kappa_i\kappa_j}{\kappa_i + \kappa_j}\,\frac{|\sigma_{ij}|}{|e_{ij}|}\,(u_i - u_j) = |\Omega_i|,
+</div>
+<p>where <span class="math inline">|\sigma_{ij}|</span> is the length of the border, <span class="math inline">|e_{ij}|</span> the length of the edge and <span class="math inline">|\Omega_i|</span> the area of the pane. The picture and the area <span class="math inline">|\Omega_i|</span> trim the panes at the frame, but the border lengths are not trimmed. With a constant <span class="math inline">\kappa</span> on a Delaunay mesh this is the stiffness matrix of linear finite elements, so a linear function that solves the equation without a source is reproduced exactly.</p>
+<p>The glass follows a design, as in a church window: a rose of six petals in the arch, and two lancets beside a middle band below it. Petals and lancets conduct badly, <span class="math inline">\kappa = 0.01</span>; the heart of the rose and the band are in between, <span class="math inline">\kappa = 0.1</span>; and the clear glass around them conducts well, <span class="math inline">\kappa = 1</span>. The left panel shows the conductivity: dark glass conducts badly and white glass conducts well. The right panel shows the temperature <span class="math inline">u</span> of the same panes. It is zero at the frame, which is dark. Glass that conducts badly traps the heat it makes and glows, while glass that conducts well carries the heat away to the frame and stays cool. A different conductivity for every single pane would barely show: each pane is small, and its neighbours even it out. The lead lines are the borders between the panes.</p>
+
+</div>
+<p class="card-packages">Packages: gmsh, scipy, shapely</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-03/days/03">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
