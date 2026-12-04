@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 · A snowman with warm buttons — Poisson advent calendar</title>
+<meta name="description" content="Linear finite elements solve the Poisson problem on a snowman whose three buttons give off heat, and the solution is drawn as a surface above the snowman.">
+<meta property="og:title" content="Day 4 · A snowman with warm buttons">
+<meta property="og:description" content="Linear finite elements solve the Poisson problem on a snowman whose three buttons give off heat, and the solution is drawn as a surface above the snowman.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/04/">
+<link rel="canonical" href="https://www.philippweder.com/advent/04/">
+<meta property="og:image" content="https://www.philippweder.com/advent/04/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="91e1524f0ddbf3873b1a1ee40ed41e71d1c2b9fdd115782fccbe8e78df7c10cc">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="4">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 4 · December 4</p>
+<h1 class="card-title">A snowman with warm buttons</h1>
+<p class="card-method">Linear Lagrange finite elements</p>
+<div class="card-media">
+<div class="scene" data-src="/advent/04/scene.html">
+<img class="scene-preview" src="/advent/04/preview.png" alt="A snowman with warm buttons">
+<button type="button" class="scene-load">Load 3D scene</button>
+</div>
+</div>
+<div class="card-body">
+<p>A snowman stands in the cold, and the three buttons on his middle ball give off heat. Take the snowman as a region <span class="math inline">\Omega</span> and hold the temperature <span class="math inline">u</span> at zero on its edge. In the steady state, <span class="math inline">-\Delta u = f</span> in <span class="math inline">\Omega</span> and <span class="math inline">u = 0</span> on <span class="math inline">\partial\Omega</span>, where the source <span class="math inline">f</span> is a sum of three narrow Gaussian bumps, one at each button.</p>
+<p>The finite element method does not ask for the equation at every point. It multiplies by a test function <span class="math inline">v</span> that is zero on the edge and integrates by parts: the integral of <span class="math inline">\nabla u \cdot \nabla v</span> must equal the integral of <span class="math inline">f v</span> for every <span class="math inline">v</span>. Then it looks for <span class="math inline">u</span> among functions that are continuous and linear on each triangle of a mesh. The hat function <span class="math inline">\varphi_i</span> is <span class="math inline">1</span> at vertex <span class="math inline">i</span> and <span class="math inline">0</span> at every other vertex, and every such function is a combination of hat functions.</p>
+<p>Testing with each hat function gives one linear equation per interior vertex, where <span class="math inline">U_j</span> is the value of the solution at vertex <span class="math inline">j</span> and is zero on the edge:</p>
+<div class="math block">
+\sum_j K_{ij} U_j = F_i, \qquad K_{ij} = \int_\Omega \nabla\varphi_j \cdot \nabla\varphi_i \, dx, \qquad F_i = \int_\Omega f \varphi_i \, dx .
+</div>
+<p>The scene shows the solution as a surface over the snowman; drag to turn it and scroll to zoom. The height is stretched to make it easy to see, and the colour bar gives the true values. The green balls mark the buttons. Each button has its own peak, and the peaks stand on one hill that falls to zero at the edge. Before the picture is saved, two checks run. First, a function linear in <span class="math inline">x</span> and <span class="math inline">y</span>, given on the boundary with no source, must come back at every vertex up to rounding error. Second, the solver runs with the source <span class="math inline">f = 1 + 2xy</span>, and the equations <span class="math inline">\sum_j K_{ij} U_j = F_i</span> are assembled again, independently of the solver, and must hold for its answer up to rounding. The first check cannot see a wrong load <span class="math inline">F</span> or a wrongly scaled matrix <span class="math inline">K</span>; the second one can.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, gmsh, pyvista</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-04/days/04">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
