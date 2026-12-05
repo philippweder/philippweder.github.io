@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 · A snow globe of a few curved elements — Poisson advent calendar</title>
+<meta name="description" content="Degree-5 finite elements on a few curved triangles solve the Laplace equation inside a snow globe, whose glass carries six bright and six dark patches.">
+<meta property="og:title" content="Day 5 · A snow globe of a few curved elements">
+<meta property="og:description" content="Degree-5 finite elements on a few curved triangles solve the Laplace equation inside a snow globe, whose glass carries six bright and six dark patches.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/05/">
+<link rel="canonical" href="https://www.philippweder.com/advent/05/">
+<meta property="og:image" content="https://www.philippweder.com/advent/05/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="0735c4e5efee32920f8c9ad72f833d3e884c920a4532b3c7dd8e18160404ef17">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="5">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 5 · December 5</p>
+<h1 class="card-title">A snow globe of a few curved elements</h1>
+<p class="card-method">High-order finite elements</p>
+<div class="card-media">
+<img src="/advent/05/figure.png" width="1600" height="900" alt="A snow globe of a few curved elements">
+</div>
+<div class="card-body">
+<p>Look at the glass of a snow globe. Say the glass is the unit circle, and it is warm and cold in turn: <span class="math inline">u = \cos(6\theta)</span> gives six warm and six cold patches around it. Inside the globe nothing heats or cools, so the temperature <span class="math inline">u</span> solves <span class="math inline">-\Delta u = 0</span>. How does the temperature settle in the middle?</p>
+<p>We could cover the globe with thousands of small triangles and let <span class="math inline">u</span> be a straight piece on each. We do the opposite: very few triangles, with a polynomial of degree 5 on each. A polynomial of that degree can follow most of a wave of the pattern along one element. The triangles at the glass have curved sides, so that the boundary is close to the circle and not a polygon.</p>
+<p>The exact answer is <span class="math inline">u = r^6 \cos(6\theta)</span>, the real part of <span class="math inline">z^6</span>. The method asks for a function <span class="math inline">u_h</span> that is a degree-5 polynomial on a straight triangle, bent onto each curved triangle, takes the data values at the nodes on the glass, and satisfies</p>
+<div class="math block">
+\int_\Omega \nabla u_h \cdot \nabla v_h \, dx = 0 \quad \text{for every } v_h \text{ of the same kind that is zero on the glass.}
+</div>
+<p>The picture shows <span class="math inline">u_h</span>. The dark blue lines with a white halo are the edges of the elements, and the eight elements at the glass have curved outer sides. Six pale and six dark lobes sit along the glass. They run across the edges of the elements with no visible kink, since degree 5 follows them closely. Deeper inside, <span class="math inline">u</span> is nearly zero. Before the figure is saved, the script checks the solver twice. On a straight hexagon it must give the polynomial <span class="math inline">\mathrm{Re}(z^5)</span> back, up to the rounding error of the solve. On the curved disc of the picture it must give back a polynomial of degree 2 with <span class="math inline">\Delta u = 0</span>, which the curved elements contain exactly. The areas of the curved elements must also add up to the exact area inside their curved sides.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, gmsh</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-05/days/05">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
