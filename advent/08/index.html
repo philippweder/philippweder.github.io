@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8 · A candy cane with stripes of jumping conductivity — Poisson advent calendar</title>
+<meta name="description" content="A discontinuous Galerkin method solves the Poisson problem on a candy cane whose red and white stripes conduct heat a hundred times differently.">
+<meta property="og:title" content="Day 8 · A candy cane with stripes of jumping conductivity">
+<meta property="og:description" content="A discontinuous Galerkin method solves the Poisson problem on a candy cane whose red and white stripes conduct heat a hundred times differently.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/08/">
+<link rel="canonical" href="https://www.philippweder.com/advent/08/">
+<meta property="og:image" content="https://www.philippweder.com/advent/08/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="af240ab0d30e6ba93837ddd6e0c88af0bd0945adbc9b5a46b998c546cde8c60f">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="8">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 8 · December 8</p>
+<h1 class="card-title">A candy cane with stripes of jumping conductivity</h1>
+<p class="card-method">Discontinuous Galerkin, symmetric interior penalty</p>
+<div class="card-media">
+<img src="/advent/08/figure.png" width="1600" height="900" alt="A candy cane with stripes of jumping conductivity">
+</div>
+<div class="card-body">
+<p>A candy cane has red and white stripes, and the red ones conduct badly. Let <span class="math inline">u</span> be the temperature of the cane <span class="math inline">\Omega</span>, held at zero on its surface, with a unit heat source: <span class="math inline">-\nabla\cdot(\kappa\nabla u) = 1</span> in <span class="math inline">\Omega</span>. The conductivity <span class="math inline">\kappa</span> is <span class="math inline">1</span> on the white stripes and <span class="math inline">0.01</span> on the red ones, and the stripes run at 45 degrees across the cane.</p>
+<p>A discontinuous Galerkin method lets the solution jump from one triangle to the next. Each triangle has its own linear function, and terms on the edges pay for the jumps. Where <span class="math inline">\kappa</span> jumps, the flux through an edge is averaged with weights: each side counts with the conductivity of the other side.</p>
+<p>On an edge between two triangles, marked <span class="math inline">+</span> and <span class="math inline">-</span>, let <span class="math inline">[v] = v_+ - v_-</span> be the jump of <span class="math inline">v</span>, let <span class="math inline">h_F</span> be the mean size of the two triangles, and let <span class="math inline">\gamma</span> be a penalty constant chosen large enough. The penalty term uses the harmonic mean <span class="math inline">\kappa_F</span> of the two conductivities:</p>
+<div class="math block">
+\frac{\gamma\,\kappa_F}{h_F}\,[u]\,[v], \qquad \kappa_F = \frac{2\kappa_+\kappa_-}{\kappa_+ + \kappa_-}.
+</div>
+<p>The left panel shows <span class="math inline">\kappa</span>, the right panel the solution <span class="math inline">u_h</span>. The red stripes hold their heat and show as warm bands, while the white stripes carry it to the surface. In the upper right of the hook the stripes run along the cane, heat has no short way out, and the cane is hottest. Three checks run before the picture is saved. With <span class="math inline">\kappa = 1</span> and no source, a linear function must come back at every node, the heat that leaves through the surface must equal the heat that the source makes, and the peak must agree, within 5 percent, with that of continuous linear elements, the check that sees the weights.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, gmsh</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-08/days/08">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
