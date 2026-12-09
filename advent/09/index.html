@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9 · A Koch snowflake cut out of a plain mesh — Poisson advent calendar</title>
+<meta name="description" content="Cut finite elements solve the Poisson problem in a Koch snowflake laid over a plain triangle mesh, with Nitsche&#39;s method on the edge and a ghost penalty on the cut cells.">
+<meta property="og:title" content="Day 9 · A Koch snowflake cut out of a plain mesh">
+<meta property="og:description" content="Cut finite elements solve the Poisson problem in a Koch snowflake laid over a plain triangle mesh, with Nitsche&#39;s method on the edge and a ghost penalty on the cut cells.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/09/">
+<link rel="canonical" href="https://www.philippweder.com/advent/09/">
+<meta property="og:image" content="https://www.philippweder.com/advent/09/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="57b8c9fe97359c515a09eefb3631a5af67000d4e51959bbeb358dd4abecb4146">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="9">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 9 · December 9</p>
+<h1 class="card-title">A Koch snowflake cut out of a plain mesh</h1>
+<p class="card-method">Cut finite elements</p>
+<div class="card-media">
+<img src="/advent/09/figure.png" width="1600" height="900" alt="A Koch snowflake cut out of a plain mesh">
+</div>
+<div class="card-body">
+<p>A snowflake of ice is warmed evenly, and its edge is held at temperature zero. The temperature <span class="math inline">u</span> solves <span class="math inline">-\Delta u = 1</span> in the snowflake <span class="math inline">\Omega</span> and <span class="math inline">u = 0</span> on its edge. The edge is a Koch curve, bumps on bumps, so a mesh that follows it is a chore.</p>
+<p>Cut finite elements skip that chore. The snowflake lies over a plain triangle mesh, and its edge cuts some triangles. The method keeps the triangles that meet the snowflake and integrates over the part of each cut one inside it. Two things need care: the edge misses the mesh nodes, so <span class="math inline">u = 0</span> is imposed weakly, by Nitsche's method, with integrals over the edge. And a barely cut triangle gives almost no equations, so a ghost penalty on the jump of the normal derivative across the facets of cut triangles keeps the matrix well conditioned.</p>
+<p>Let <span class="math inline">\Omega_h</span> be the discrete snowflake, <span class="math inline">\Gamma_h</span> its edge, <span class="math inline">n</span> the outward normal, <span class="math inline">h</span> the cell size and <span class="math inline">\gamma</span> a penalty constant. The method finds <span class="math inline">u_h</span> with, for every test function <span class="math inline">v_h</span>,</p>
+<div class="math block">
+\int_{\Omega_h}\nabla u_h\cdot\nabla v_h\,dx-\int_{\Gamma_h}(\partial_n u_h\,v_h+u_h\,\partial_n v_h)\,ds+\frac{\gamma}{h}\int_{\Gamma_h}u_h v_h\,ds+\text{ghost}=\int_{\Omega_h}v_h\,dx.
+</div>
+<p>The left panel zooms into the top tip on the background mesh: gold triangles are cut by the edge, green ones lie inside, and the dots are quadrature points in the cut ones. The right panel shows <span class="math inline">u_h</span>, hottest in the middle and zero at the edge; the box marks the zoom. Two checks run before the picture is saved, up to rounding. With no source and the edge values <span class="math inline">1 + 2x - 3y</span>, the method must return that function at every node that touches the snowflake. Testing with <span class="math inline">v_h = 1</span> ties the flux through the edge to the heat made inside, and both sides are assembled afresh.</p>
+
+</div>
+<p class="card-packages">Packages: CutFEMx, FEniCSx, shapely</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-09/days/09">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
