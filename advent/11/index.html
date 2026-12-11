@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11 · A snow blanket over the presents — Poisson advent calendar</title>
+<meta name="description" content="Snow weighs on a blanket pinned at the rim, and a variational inequality finds where the blanket rests on four presents and a small tree and where it hangs free.">
+<meta property="og:title" content="Day 11 · A snow blanket over the presents">
+<meta property="og:description" content="Snow weighs on a blanket pinned at the rim, and a variational inequality finds where the blanket rests on four presents and a small tree and where it hangs free.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/11/">
+<link rel="canonical" href="https://www.philippweder.com/advent/11/">
+<meta property="og:image" content="https://www.philippweder.com/advent/11/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="206dbdf6b6941aebffcf3c1aa04cccdeeb793dfb0085d9f55b499c8d27d63ef9">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="11">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 11 · December 11</p>
+<h1 class="card-title">A snow blanket over the presents</h1>
+<p class="card-method">Obstacle problem with a semismooth Newton solver</p>
+<div class="card-media">
+<img src="/advent/11/figure.png" width="1600" height="900" alt="A snow blanket over the presents">
+</div>
+<div class="card-body">
+<p>On Christmas night a blanket of snow lies over the presents and the small tree. Its rim is pinned at the height <span class="math inline">H</span> and the snow weighs on it with the load <span class="math inline">c</span>, so it sags. It cannot go through a present or the tree: it rests on their tops and hangs between them. We look for its height <span class="math inline">u</span> over a rectangle, with <span class="math inline">\psi</span> the height of the presents and the tree.</p>
+<p>Without the obstacle, <span class="math inline">u</span> would solve <span class="math inline">-\Delta u = -c</span> with <span class="math inline">u = H</span> at the rim, and sag below the floor in the middle. With it, the equation holds only where the blanket hangs free, and <span class="math inline">u \ge \psi</span> everywhere. Where it rests on the obstacle, the obstacle pushes up with an unknown force. PETSc guesses which nodes touch, solves for the others, and corrects the guess until it is right.</p>
+<p>Let <span class="math inline">K</span> and <span class="math inline">F</span> be the stiffness matrix and the load vector of linear finite elements, and <span class="math inline">r = Ku - F</span> the residual. At every interior node <span class="math inline">i</span>,</p>
+<div class="math block">
+u_i \ge \psi_i, \qquad r_i \ge 0, \qquad (u_i - \psi_i)\, r_i = 0 .
+</div>
+<p>The residual <span class="math inline">r_i</span> is the force of the obstacle on node <span class="math inline">i</span>: zero where the blanket is free, never pulling.</p>
+<p>The left panel shows the obstacle <span class="math inline">\psi</span>; white is the tallest point. The right panel shows the blanket <span class="math inline">u</span>, with a green line round the contact set. It also rests on the floor in the middle. Before the picture is saved, one check shows that the blanket is nowhere below the obstacle and that the obstacle only pushes up, and another assembles the residual again, apart from the solver, and shows that it vanishes at every free node, which fails if the load is scaled by 1.001.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, petsc4py, gmsh</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-11/days/11">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
