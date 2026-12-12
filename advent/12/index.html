@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12 · A charged Christmas tree and the glow of its branch tips — Poisson advent calendar</title>
+<meta name="description" content="The boundary element method finds how charge spreads over a metal Christmas tree held at a fixed potential, and it piles up at the sharp rims of the branches.">
+<meta property="og:title" content="Day 12 · A charged Christmas tree and the glow of its branch tips">
+<meta property="og:description" content="The boundary element method finds how charge spreads over a metal Christmas tree held at a fixed potential, and it piles up at the sharp rims of the branches.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/12/">
+<link rel="canonical" href="https://www.philippweder.com/advent/12/">
+<meta property="og:image" content="https://www.philippweder.com/advent/12/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="32a7bbb2331241ace0b5b33e4c0d2822e9b6af584db1a2a99ebee5c2b8dfe1e9">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="12">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 12 · December 12</p>
+<h1 class="card-title">A charged Christmas tree and the glow of its branch tips</h1>
+<p class="card-method">Boundary element method</p>
+<div class="card-media">
+<div class="scene" data-src="/advent/12/scene.html">
+<img class="scene-preview" src="/advent/12/preview.png" alt="A charged Christmas tree and the glow of its branch tips">
+<button type="button" class="scene-load">Load 3D scene</button>
+</div>
+</div>
+<div class="card-body">
+<p>Charge a metal Christmas tree until its whole surface <span class="math inline">\Gamma</span> sits at the potential <span class="math inline">1</span>. The tree is a trunk with four stacked cones. Because it is a conductor, the charge lives on its surface, with a density <span class="math inline">\sigma</span> that we do not know. A patch of charge <span class="math inline">q</span> makes the potential <span class="math inline">q/(4\pi r)</span> at distance <span class="math inline">r</span>, and the potential of the tree is the sum over all its patches.</p>
+<p>The boundary element method solves for <span class="math inline">\sigma</span> on the surface alone, with no mesh of the air around the tree. It cuts <span class="math inline">\Gamma</span> into triangles and takes <span class="math inline">\sigma</span> constant on each one. Asking the equation to hold in the average over every triangle gives one linear equation per triangle. The matrix is full, since every triangle sees every other one, and an iterative solver, GMRES, finds the answer.</p>
+<p>The equation that the density solves is</p>
+<div class="math block">
+\int_\Gamma \frac{\sigma(y)}{4\pi\,|x-y|}\,ds_y = 1 \qquad \text{for every } x \text{ on } \Gamma .
+</div>
+<p>The scene shows the tree coloured by <span class="math inline">\sigma</span> on a log scale; drag to turn it. The charge gathers on the rims of the branches, the sharp edges, and is thin in the folds under them. The density grows without bound at an edge, so the colours are cut at the 2nd and 98th percentiles of the positive values, which keeps a few extreme triangles from setting the scale. Two checks run before the picture is saved: the mesh must be closed, point outward and match the volume of the solid closely. The same solver on a unit sphere, whose total charge is known to be <span class="math inline">4\pi</span>, must reproduce it to five parts in ten thousand after extrapolating three meshes to size zero, so a solver wrong by one part in a thousand fails.</p>
+
+</div>
+<p class="card-packages">Packages: bempp-cl, gmsh, pyvista</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-12/days/12">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
