@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15 · Multigrid melts a snowflake-shaped error, level by level — Poisson advent calendar</title>
+<meta name="description" content="A V-cycle removes the rough part of a snowflake-shaped error on the fine grid and the smooth part on coarser grids, and the video follows every stage of five cycles.">
+<meta property="og:title" content="Day 15 · Multigrid melts a snowflake-shaped error, level by level">
+<meta property="og:description" content="A V-cycle removes the rough part of a snowflake-shaped error on the fine grid and the smooth part on coarser grids, and the video follows every stage of five cycles.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/15/">
+<link rel="canonical" href="https://www.philippweder.com/advent/15/">
+<meta property="og:image" content="https://www.philippweder.com/advent/15/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="418b949aa25cbf43eeaf1e232fd2230affcd512de2fed438c77179266ea93007">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="15">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 15 · December 15</p>
+<h1 class="card-title">Multigrid melts a snowflake-shaped error, level by level</h1>
+<p class="card-method">Geometric multigrid V-cycles with red-black Gauss-Seidel smoothing</p>
+<div class="card-media">
+<video src="/advent/15/multigrid.mp4" poster="/advent/15/preview.png" autoplay loop muted playsinline controls></video>
+</div>
+<div class="card-body">
+<p>On Christmas night frost has drawn a snowflake on the window, and we want it gone. Take the Poisson problem <span class="math inline">-\Delta u = 0</span> on the unit square, with <span class="math inline">u = 0</span> on the rim. Its solution is zero, so any approximation is its own error <span class="math inline">e</span>. We start from a snowflake with a fine checkerboard inside, and ask how fast a solver can melt it.</p>
+<p>A smoother such as Gauss-Seidel removes the rough part of an error in a few steps, and the smooth part very slowly. Multigrid uses this twice. Once the error is smooth, a grid with half as many points a side can hold it. There we solve for a correction, with the residual as the load, and interpolate it back. The coarse problem is treated the same way, down to one point, which is solved directly. This way down and up is one V-cycle.</p>
+<p>Let <span class="math inline">A_h</span> be the five-point difference matrix of <span class="math inline">-\Delta</span>. The residual of <span class="math inline">e</span> is <span class="math inline">r = -A_h e</span>, and the coarse correction <span class="math inline">c</span> solves</p>
+<div class="math block">
+A_{2h}\, c = R\, r,
+</div>
+<p>where <span class="math inline">R</span> averages the residual over nine neighbouring points. The new error is <span class="math inline">e + P c</span>, with <span class="math inline">P</span> the bilinear interpolation.</p>
+<p>The right panel shows the error on the fine grid, red where it is positive and blue where it is negative, on one colour range throughout. The left panel shows the residual or the correction on the grid where the cycle works, one pixel for each point. Before any frame is drawn, one check shows that every cycle after the first shrinks the residual by a small factor. A second check asks the solver to recover known sine modes, and it fails if the operator is scaled by 1.001.</p>
+
+</div>
+<p class="card-packages">Packages: jax</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-15/days/15">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
