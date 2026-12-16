@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16 · One hundred thousand Christmas lights and the glow around the tree — Poisson advent calendar</title>
+<meta name="description" content="The fast multipole method adds up the potential of 100,000 charged lights on a Christmas tree at nearly a million points, and the glow appears as nested surfaces of equal potential.">
+<meta property="og:title" content="Day 16 · One hundred thousand Christmas lights and the glow around the tree">
+<meta property="og:description" content="The fast multipole method adds up the potential of 100,000 charged lights on a Christmas tree at nearly a million points, and the glow appears as nested surfaces of equal potential.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/16/">
+<link rel="canonical" href="https://www.philippweder.com/advent/16/">
+<meta property="og:image" content="https://www.philippweder.com/advent/16/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="df45bf36f63ec201454c0f0aa489f2cc83d9cac3af1f6f3dcf173548abc40d94">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="16">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 16 · December 16</p>
+<h1 class="card-title">One hundred thousand Christmas lights and the glow around the tree</h1>
+<p class="card-method">Fast multipole method</p>
+<div class="card-media">
+<div class="scene" data-src="/advent/16/scene.html">
+<img class="scene-preview" src="/advent/16/preview.png" alt="One hundred thousand Christmas lights and the glow around the tree">
+<button type="button" class="scene-load">Load 3D scene</button>
+</div>
+</div>
+<div class="card-body">
+<p>Hang 100,000 small lights on a Christmas tree, a few of them on the star much brighter than the rest. Each light is a point charge <span class="math inline">q_i</span>, and the electric potential it makes at a distance <span class="math inline">r</span> is <span class="math inline">q_i/(4\pi r)</span>. The potential <span class="math inline">\varphi</span> of the whole string is the sum of the potentials of all the lights, and the picture needs it at about 900,000 points in the air around the tree.</p>
+<p>Adding every light at every point takes about <span class="math inline">10^{11}</span> terms. The fast multipole method avoids most of them. It sorts the lights into boxes inside bigger boxes. Seen from far away, a box of lights makes nearly the same potential as one short series of terms at its centre, so the method adds that series instead of the lights one by one. Only the nearest boxes are summed light by light. The cost grows in proportion to the number of lights and points, and the method keeps a requested relative precision.</p>
+<p>The quantity that we compute is</p>
+<div class="math block">
+\varphi(x) = \sum_{i=1}^{N} \frac{q_i}{4\pi\,|x - x_i|}.
+</div>
+<p>The scene shows the tree, a sample of its lights as gold points, and five nested surfaces on which <span class="math inline">\varphi</span> has a fixed value; drag to turn it. The surfaces hug the tree close in, grow smooth and egg-shaped farther out, and bend near the bright lights on the star. Before the picture is saved, a plain sum over all lights at a few hundred points must agree with the fast method to about one part in a hundred thousand. By Gauss's law the flux of <span class="math inline">\nabla\varphi</span> out of a sphere around the tree equals minus the total charge, to the same accuracy, so a gradient scaled by one part in a thousand fails.</p>
+
+</div>
+<p class="card-packages">Packages: fmm3dpy, gmsh, pyvista</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-16/days/16">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
