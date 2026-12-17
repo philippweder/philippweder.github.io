@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17 · A Nordic sweater, knitted fine and averaged — Poisson advent calendar</title>
+<meta name="description" content="Periodic homogenisation replaces the knit of a Nordic sweater by one constant conductivity matrix, found on a single snowflake cell, and the two solutions are compared.">
+<meta property="og:title" content="Day 17 · A Nordic sweater, knitted fine and averaged">
+<meta property="og:description" content="Periodic homogenisation replaces the knit of a Nordic sweater by one constant conductivity matrix, found on a single snowflake cell, and the two solutions are compared.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/17/">
+<link rel="canonical" href="https://www.philippweder.com/advent/17/">
+<meta property="og:image" content="https://www.philippweder.com/advent/17/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="4a1c4fb3f323929d7e5b74e885c5c6dc61278026f2a050102d9eedd47996e050">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="17">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 17 · December 17</p>
+<h1 class="card-title">A Nordic sweater, knitted fine and averaged</h1>
+<p class="card-method">Periodic homogenisation</p>
+<div class="card-media">
+<img src="/advent/17/figure.png" width="1600" height="900" alt="A Nordic sweater, knitted fine and averaged">
+</div>
+<div class="card-body">
+<p>A Nordic sweater is knitted from two kinds of stitch: snowflake yarn conducts heat well, plain wool conducts badly. A lamp warms its middle, and we ask for the temperature <span class="math inline">u_\varepsilon</span> with <span class="math inline">-\nabla\cdot(a(x/\varepsilon)\nabla u_\varepsilon) = f</span> on the unit square and <span class="math inline">u_\varepsilon = 0</span> at the edge. The conductivity <span class="math inline">a</span> is 30 times larger on the snowflake, and <span class="math inline">\varepsilon = 1/8</span> is the size of one snowflake.</p>
+<p>Resolving every stitch needs a fine mesh. Homogenisation asks for one constant matrix <span class="math inline">A^*</span> that makes a plain sweater behave like the knitted one when <span class="math inline">\varepsilon</span> is small. We find it on one snowflake cell <span class="math inline">Y</span> whose edges are tied together, so that what leaves on the right returns on the left. There we solve two cell problems for periodic functions <span class="math inline">\chi_1</span> and <span class="math inline">\chi_2</span>, which say how the heat bends around the stitches. The corner of the cell is tied once, not twice.</p>
+<p>The homogenised temperature <span class="math inline">u_0</span> solves <span class="math inline">-\nabla\cdot(A^*\nabla u_0) = f</span> with <span class="math inline">u_0 = 0</span> at the edge, a problem with no stitches at all. Here <span class="math inline">A^*</span> is the average energy of the two bent gradients, with <span class="math inline">e_1</span> and <span class="math inline">e_2</span> the unit vectors:</p>
+<div class="math block">
+A^*_{ij} = \int_Y a\,(e_i + \nabla\chi_i)\cdot(e_j + \nabla\chi_j)\,dy .
+</div>
+<p>The left panel shows the sweater: white snowflake stitches on dark wool. The middle panel is the fine solution <span class="math inline">u_\varepsilon</span> and the right panel is <span class="math inline">u_0</span>, on one shared colour range. The fine solution follows the snowflakes in steps and the homogenised one is smooth; their relative <span class="math inline">L^2</span> difference is printed below. The script stops before the figure if a check fails. The cell solver must give the exact matrix of a stripe pattern, and the energy of each solution must equal the work of the source, which catches a wrong scale.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, dolfinx_mpc, scipy</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-17/days/17">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
