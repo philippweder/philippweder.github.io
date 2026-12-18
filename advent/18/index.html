@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18 · Copper snowflakes in a window, seen by a multiscale method — Poisson advent calendar</title>
+<meta name="description" content="A multiscale finite element method builds its coarse basis functions from local solves on a fine mesh, so snowflakes of high conductivity shape the coarse solution of a heat problem.">
+<meta property="og:title" content="Day 18 · Copper snowflakes in a window, seen by a multiscale method">
+<meta property="og:description" content="A multiscale finite element method builds its coarse basis functions from local solves on a fine mesh, so snowflakes of high conductivity shape the coarse solution of a heat problem.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/18/">
+<link rel="canonical" href="https://www.philippweder.com/advent/18/">
+<meta property="og:image" content="https://www.philippweder.com/advent/18/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="ede332c4aa1a83eda296a7ccf3fad9e58c880e8af02edad2b73b434b93934996">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="18">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 18 · December 18</p>
+<h1 class="card-title">Copper snowflakes in a window, seen by a multiscale method</h1>
+<p class="card-method">Multiscale finite element method</p>
+<div class="card-media">
+<img src="/advent/18/figure.png" width="1600" height="900" alt="Copper snowflakes in a window, seen by a multiscale method">
+</div>
+<div class="card-body">
+<p>Twelve copper snowflakes hang in a window pane, and a lamp warms its middle. Heat flows through the glass with conductivity <span class="math inline">a = 1</span> and through a snowflake with <span class="math inline">a = 1000</span>. We ask for the temperature <span class="math inline">u</span> with <span class="math inline">-\nabla\cdot(a\nabla u) = f</span> on the unit square and <span class="math inline">u = 0</span> at the edge. An arm is thinner than a coarse square, so a coarse mesh alone does not see it.</p>
+<p>The multiscale finite element method lets the fine mesh teach the coarse one. On each coarse triangle we solve <span class="math inline">-\nabla\cdot(a\nabla\phi) = 0</span> on the fine mesh, and we give <span class="math inline">\phi</span> the straight hat function of a corner as its values on the three edges. The basis function <span class="math inline">\phi_i</span> of a corner then bends around the snowflakes that it meets, and the coarse problem uses these functions in place of the plain hats.</p>
+<p>With <span class="math inline">u_H = \sum_j U_j \phi_j</span>, the unknowns <span class="math inline">U</span> solve a small linear system <span class="math inline">KU = F</span>. Each entry of <span class="math inline">K</span> is the energy of two bent basis functions, and each entry of <span class="math inline">F</span> is the work of the lamp on one of them:</p>
+<div class="math block">
+K_{ij} = \int_\Omega a\,\nabla\phi_j\cdot\nabla\phi_i\,dx, \qquad F_i = \int_\Omega f\,\phi_i\,dx .
+</div>
+<p>The left panel shows the coefficient and the coarse grid. The middle panel sums the basis functions of a few distant corners, with level lines that kink at the snowflakes. The right panel shows <span class="math inline">u_H</span>; below it is its energy error against a fine-mesh solution. The script stops before the figure if a check fails. The basis functions must add up to the constant one, which is exact in this method, and the solution must satisfy the coarse equations built a second way from the fine matrices, which catches a wrong scale.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, scipy</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-18/days/18">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
