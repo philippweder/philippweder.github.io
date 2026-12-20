@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20 · Heat on a Christmas bauble, painted with stars — Poisson advent calendar</title>
+<meta name="description" content="A glass bauble has warm and cold stars painted on it, and finite elements on its curved surface find the smooth temperature that the pattern drives.">
+<meta property="og:title" content="Day 20 · Heat on a Christmas bauble, painted with stars">
+<meta property="og:description" content="A glass bauble has warm and cold stars painted on it, and finite elements on its curved surface find the smooth temperature that the pattern drives.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/20/">
+<link rel="canonical" href="https://www.philippweder.com/advent/20/">
+<meta property="og:image" content="https://www.philippweder.com/advent/20/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="8c438c5add3644f0fd8b2ab1dda7582b0f3d8456b5144631b811f8a8164e205b">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="20">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 20 · December 20</p>
+<h1 class="card-title">Heat on a Christmas bauble, painted with stars</h1>
+<p class="card-method">Surface finite elements on a curved sphere mesh</p>
+<div class="card-media">
+<div class="scene" data-src="/advent/20/scene.html">
+<img class="scene-preview" src="/advent/20/preview.png" alt="Heat on a Christmas bauble, painted with stars">
+<button type="button" class="scene-load">Load 3D scene</button>
+</div>
+</div>
+<div class="card-body">
+<p>A glass bauble hangs on the tree, and a pattern is painted on its surface <span class="math inline">\Gamma</span>, the unit sphere: warm stars and weaker cold ones in a chessboard, above and below the equator. The paint is a heat source <span class="math inline">f</span>, and we ask for the temperature <span class="math inline">u</span> on the surface that it drives. The surface has no edge, so heat cannot leave it, and <span class="math inline">u</span> has only the surface to spread over.</p>
+<p>The Laplacian here acts along the surface, written <span class="math inline">\Delta_\Gamma</span>, and the equation is <span class="math inline">-\Delta_\Gamma u = f</span>. Two things need care. A constant solves the equation with no source, so <span class="math inline">u</span> is not unique, and we fix it by asking for mean zero. And a solution exists only if the source has mean zero, since no heat leaves, so the solver first subtracts the mean of <span class="math inline">f</span>. The mesh is made of triangles with curved sides that follow the sphere closely, and the elements are quadratic.</p>
+<p>The method solves the weak form, which must hold for every test function <span class="math inline">v</span> on the surface:</p>
+<div class="math block">
+\int_\Gamma \nabla_\Gamma u \cdot \nabla_\Gamma v = \int_\Gamma f\, v .
+</div>
+<p>The scene shows two baubles. On the left is the painted source with its mean removed, on the right the temperature it drives: the warm stars heat the surface around them and the cold ones cool it, in a smoother pattern. Drag to turn them. Before the scene is saved, one check shows that the energy of <span class="math inline">u</span> equals the work of the load, which fails if the load is scaled by 1.001. Another shows that the solver reproduces a known spherical harmonic to two parts in ten thousand.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, gmsh, pyvista</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-20/days/20">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
