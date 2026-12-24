@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 22 · Lighting the advent wreath with a reduced basis — Poisson advent calendar</title>
+<meta name="description" content="Four candles on a wreath light up Sunday by Sunday, and a basis of a few dozen solutions found by a greedy search solves every Sunday with a certified error bound.">
+<meta property="og:title" content="Day 22 · Lighting the advent wreath with a reduced basis">
+<meta property="og:description" content="Four candles on a wreath light up Sunday by Sunday, and a basis of a few dozen solutions found by a greedy search solves every Sunday with a certified error bound.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/22/">
+<link rel="canonical" href="https://www.philippweder.com/advent/22/">
+<meta property="og:image" content="https://www.philippweder.com/advent/22/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="27bd0cd9ce98a03814852bd1d9c14c30923949222210f2304eafb2b2c80489d1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="22">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 22 · December 22</p>
+<h1 class="card-title">Lighting the advent wreath with a reduced basis</h1>
+<p class="card-method">Reduced basis method with a residual error estimator</p>
+<div class="card-media">
+<img src="/advent/22/figure.png" width="1600" height="900" alt="Lighting the advent wreath with a reduced basis">
+</div>
+<div class="card-body">
+<p>An advent wreath is a ring with four candles, and the warm wax of a lit candle conducts heat better than air. On the ring <span class="math inline">\Omega</span> between two circles, where the temperature <span class="math inline">u</span> is held at zero, the heat obeys <span class="math inline">-\nabla\cdot(\kappa\nabla u) = f</span>. The number <span class="math inline">\mu_q</span> between 0 and 1 says how brightly candle <span class="math inline">q</span> burns: it raises the conductivity <span class="math inline">\kappa</span> of its wax from 1 to <span class="math inline">1 + 9\mu_q</span> and heats its flame. Each Sunday lights one more candle.</p>
+<p>A fine mesh needs a large linear solve for every <span class="math inline">\mu</span>. The reduced basis method pays once, offline: a greedy search finds the <span class="math inline">\mu</span> where the current small model is worst, solves the full problem there, and adds that solution to a basis. Online, every <span class="math inline">\mu</span> is solved in the space the basis spans. The problem is affine in <span class="math inline">\mu</span>, so the small system and a bound on its error are built from pieces computed once.</p>
+<p>With <span class="math inline">A_q</span> and <span class="math inline">b_q</span> the pieces, <span class="math inline">V</span> the basis, orthonormal in the energy norm <span class="math inline">X</span> of <span class="math inline">\kappa = 1</span>, and <span class="math inline">r</span> the residual of <span class="math inline">Vc</span>, the reduced system and the error bound are (the constant 1 in the bound holds because <span class="math inline">\kappa \ge 1</span>)</p>
+<div class="math block">
+\Big(I + \sum_{q=1}^{4} \mu_q V^{T} A_q V\Big) c = \sum_{q=1}^{4} \mu_q V^{T} b_q, \qquad \|u_h - Vc\|_X \le \|r(\mu)\|_{X'}.
+</div>
+<p>The top row shows the four Sundays on one colour scale. Below, the largest estimated error over the training parameters falls as the basis grows to its tolerance. Before the picture is saved, the script checks that the small model reproduces every full solution the basis was built from, that the bound holds against an independent full solve on each Sunday, and that the four Sunday solutions are zero on both circles.</p>
+
+</div>
+<p class="card-packages">Packages: FEniCSx, numpy, gmsh</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-22/days/22">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>

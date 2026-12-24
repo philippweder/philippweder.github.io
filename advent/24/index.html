@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 24 · A snow globe shaken with a pressure projection — Poisson advent calendar</title>
+<meta name="description" content="Flakes swirl around a tree in a shaken snow globe and settle again, while a pressure projection on a staggered grid keeps the water incompressible at every step.">
+<meta property="og:title" content="Day 24 · A snow globe shaken with a pressure projection">
+<meta property="og:description" content="Flakes swirl around a tree in a shaken snow globe and settle again, while a pressure projection on a staggered grid keeps the water incompressible at every step.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.philippweder.com/advent/24/">
+<link rel="canonical" href="https://www.philippweder.com/advent/24/">
+<meta property="og:image" content="https://www.philippweder.com/advent/24/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="advent-source" content="7bd7130a09a356113da8f1811344af93d51e756686c9252a8cbb1daee2c13501">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="stylesheet" href="/advent/assets/advent.css">
+<script src="/advent/assets/advent.js" defer></script>
+</head>
+<body class="advent-day" data-day="24">
+<header class="advent-header">
+<a href="https://www.philippweder.com/">philippweder.com</a>
+<a href="/advent/">Poisson advent calendar</a>
+</header>
+<main>
+<article class="card">
+<p class="card-day">Day 24 · December 24</p>
+<h1 class="card-title">A snow globe shaken with a pressure projection</h1>
+<p class="card-method">Chorin pressure projection for incompressible flow</p>
+<div class="card-media">
+<video src="/advent/24/snow_globe.mp4" poster="/advent/24/preview.png" autoplay loop muted playsinline controls></video>
+</div>
+<div class="card-body">
+<p>On the last night, Santa shakes the snow globe. The water inside, with a tree on the floor, has a velocity <span class="math inline">u</span> and a pressure <span class="math inline">p</span>. It is pushed by a stirring force <span class="math inline">f</span>, slowed by its viscosity <span class="math inline">\nu</span>, and it cannot be squeezed: <span class="math inline">\nabla\cdot u = 0</span>. Thousands of flakes ride the flow and sink slowly.</p>
+<p>No equation gives the pressure directly. It is whatever field keeps the water from being squeezed, and the pressure projection finds it. A time step first moves the water without any pressure: it carries the velocity along the flow and adds a little viscosity and the stirring, and gets a field <span class="math inline">u^*</span> that still compresses. Then the pressure is chosen so that its gradient removes exactly that compression. Velocities live on the faces of the grid cells and the pressure at their centres, and faces that touch the glass or the tree carry no flow.</p>
+<p>With <span class="math inline">\nabla_h</span> the discrete gradient, which is minus the transpose of the discrete divergence <span class="math inline">\nabla_h\cdot</span>, each step solves a Poisson problem for <span class="math inline">p</span> by conjugate gradients and corrects the velocity:</p>
+<div class="math block">
+\nabla_h\cdot\nabla_h\,p = \frac{\nabla_h\cdot u^*}{\Delta t}, \qquad u = u^* - \Delta t\,\nabla_h p.
+</div>
+<p>The video shows the globe. Flakes rest on the tree, the floor and the glass until a swirl beside the tree lifts them, and shades of blue show the speed of the water. Then the swirl stops, the flow dies away, the snow settles and the film loops. Two checks run before any frame is drawn: a flow that is only a pressure gradient must be projected to zero, which fixes the scale of the pressure, and a flow that already has no divergence must come back unchanged, which fixes the divergence to match the grid.</p>
+
+</div>
+<p class="card-packages">Packages: jax, Lineax, ffmpeg</p>
+<p class="card-code"><a href="https://github.com/philippweder/santa-poisson/tree/day-24/days/24">Code of this day</a></p>
+<p class="card-back"><a href="/advent/">← Back to the calendar</a></p>
+</article>
+</main>
+<footer class="advent-footer">Figures and texts CC BY 4.0 · code MIT at <a href="https://github.com/philippweder/santa-poisson">github.com/philippweder/santa-poisson</a></footer>
+</body>
+</html>
